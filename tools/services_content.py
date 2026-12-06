@@ -24,6 +24,10 @@ Per language:
   price, time "from" price and typical timeline
   project     (project key, how that project relates) or None
   faq         (question, answer)
+
+Per page (outside "lt"/"en"), optional:
+  articles    article slugs to list under "Naudingi straipsniai" as well as those whose
+              "service" is this page
 """
 
 SERVICE_PAGES = {
@@ -37,11 +41,11 @@ SERVICE_PAGES = {
         "lt": {
             "path": "lt/paslaugos/verslo-sistemos.html",
             "name": "Verslo sistemos pagal užsakymą",
-            "title": "Verslo valdymo sistemos kūrimas pagal užsakymą | Codeart",
-            "desc": "Užsakymų valdymas, CRM, sandėlio apskaita ar darbuotojų grafikai vienoje sistemoje, sukurtoje pagal jūsų procesą. Pakeičia Excel ir chaosą. Fiksuota kaina, 3 mėn. garantija.",
+            "title": "Verslo sistemų kūrimas pagal užsakymą, Vilnius | Codeart",
+            "desc": "Verslo sistemų kūrimas pagal jūsų procesą: užsakymai, CRM, sandėlis ar darbuotojų grafikai vienoje sistemoje, o ne Excel. Fiksuota kaina, 3 mėn. garantija.",
             "h1": "Verslo valdymo sistema pagal jūsų procesą",
             "lead": "Kai užsakymai, klientai ir likučiai išmėtyti po Excel lenteles, el. laiškus ir žinutes, sukuriame vieną sistemą, kurioje viskas matosi iš karto. Ji pritaikyta prie to, kaip jūs dirbate.",
-            "hero_alt": "Pavyzdinė verslo sistema: užsakymų sąrašas su suvestine, užsakymų per mėnesį grafikas ir naujausi užsakymai",
+            "hero_alt": "Pavyzdinė verslo sistema: pajamų ir užsakymų suvestinė, mėnesių grafikas, pardavimai pagal kanalą, naujausi užsakymai ir baigiančios atsargos",
             "promo": "Reikia sistemos savo verslui?",
             "card": "Užsakymų valdymas, CRM, sandėlio apskaita, darbuotojų grafikai, valdymo skydelis ir daugiau.",
             "fit_h": "Kam tinka",
@@ -83,7 +87,7 @@ SERVICE_PAGES = {
             "desc": "Order management, CRM, stock or staff schedules in one system built around your process. Replaces spreadsheets and chaos. Fixed price, 3-month warranty.",
             "h1": "A business management system built around your process",
             "lead": "When orders, clients and stock are scattered across spreadsheets, emails and chats, we build one system where everything is visible at once. It fits the way you work, not the other way round.",
-            "hero_alt": "An example business system: an order list with a summary, a monthly orders chart and the latest orders",
+            "hero_alt": "An example business system: revenue and order totals, a monthly chart, sales by channel, the latest orders and low stock",
             "card": "Order management, CRM, stock tracking, staff schedules, a management dashboard and more.",
             "fit_h": "Who it's for",
             "fit": [
@@ -132,7 +136,7 @@ SERVICE_PAGES = {
             "desc": "Mobiliųjų aplikacijų ir web programėlių kūrimas nuo idėjos iki veikiančios versijos: dizainas, programavimas, paleidimas. Fiksuota kaina, 3 mėn. garantija.",
             "h1": "Mobiliųjų ir web aplikacijų kūrimas",
             "lead": "Turite idėją mobiliajai aplikacijai ar web platformai? Padedame ją išgryninti ir sukuriame pirmą veikiančią versiją.",
-            "hero_alt": "Pavyzdinė web aplikacija: vieša svetainė, projektų valdymo skydelis, užduočių sąrašas ir mobilioji programėlė",
+            "hero_alt": "Pavyzdinė pervežimų įmonės svetainė su kainos skaičiuokle kompiuteryje ir vairuotojo programėlė su maršrutu telefone",
             "promo": "Turite idėją programėlei?",
             "card": "Platformos, klientų portalai, rezervacijų ir mokymų sistemos, programėlės telefonui ir daugiau.",
             "build_h": "Pavyzdžiui, galime sukurti",
@@ -167,7 +171,7 @@ SERVICE_PAGES = {
             "desc": "Mobile and web app development from idea to a working product: design, development, launch. Fixed price, 3-month warranty.",
             "h1": "Mobile and web app development",
             "lead": "Have an idea for a mobile app or a web platform? We help you pin it down and build the first working version.",
-            "hero_alt": "An example web application: a public website, a project dashboard, a task list and the mobile app",
+            "hero_alt": "An example haulage company website with a price calculator on a laptop and a driver app with the route on a phone",
             "card": "Platforms, client portals, booking and learning systems, mobile apps and more.",
             "build_h": "For example, we can build",
             "build": [
@@ -202,12 +206,14 @@ SERVICE_PAGES = {
         # reached from the app and systems pages and from search.
         "listed": False,
         "see_also": ["s_systems", "s_apps", "s_integrations"],
+        # Articles shown under "Naudingi straipsniai" besides those whose "service" is this page.
+        "articles": ["web-ar-mobilioji-programele", "no-code-ar-programuotojas", "uzduotis-programuotojui"],
         "build_icons": ["globe", "users", "layers", "plug", "wrench", "code"],
         "lt": {
             "path": "lt/paslaugos/web-programavimas.html",
             "name": "Web programavimas pagal užsakymą",
             "title": "Web programavimas pagal užsakymą verslui | Codeart",
-            "desc": "Web programavimas verslui: klientų portalai, administravimo sistemos, individualios svetainės funkcijos ir API. Kodas priklauso jums, fiksuota kaina, 3 mėn. garantija.",
+            "desc": "Web programavimas verslui: klientų portalai, administravimo sistemos, svetainės funkcijos ir API. Kodas priklauso jums, fiksuota kaina, 3 mėn. garantija.",
             "h1": "Web programavimas pagal užsakymą",
             "lead": "Kai gatavo įrankio ar svetainės šablono nebeužtenka, sukuriame tai, ko reikia būtent jūsų verslui: nuo vienos funkcijos esamoje svetainėje iki visos platformos.",
             "hero_alt": "",
@@ -282,11 +288,11 @@ SERVICE_PAGES = {
         "lt": {
             "path": "lt/paslaugos/integracijos.html",
             "name": "Sistemų integracijos",
-            "title": "Sistemų integracijos: el. parduotuvė, apskaita, kurjeriai, mokėjimai | Codeart",
-            "desc": "Sujungiame jūsų programas, kad duomenys keliautų patys: el. parduotuvė su apskaita (Rivilė, B1.lt), siuntos (Omniva, DPD, LP Express), mokėjimai ir CRM. Mažiau rankinio darbo ir klaidų.",
+            "title": "Sistemų ir el. parduotuvių integracijos | Codeart",
+            "desc": "El. parduotuvės integracija su apskaita (Rivilė, B1.lt), kurjeriais (Omniva, DPD, LP Express), mokėjimais ir CRM. Duomenys keliauja patys, mažiau rankų darbo.",
             "h1": "Sistemų ir el. parduotuvių integracijos",
             "lead": "Sujungiame el. parduotuves, apskaitos programas, kurjerius, mokėjimus, CRM ir kitas sistemas per API.",
-            "hero_alt": "Schema: API centre sujungia el. parduotuvę, apskaitą, klientus, siuntas, el. laiškus ir mokėjimus",
+            "hero_alt": "Schema: integracija centre sujungia SAP, Stripe, Omniva, Slack, Vinted ir Google Drive",
             "promo": "Norite sujungti savo programas?",
             "card": "El. parduotuvė ir apskaita, kurjeriai, mokėjimai, CRM, užklausų formos, savas API ir daugiau.",
             "build_h": "Pavyzdžiui, galime sujungti",
@@ -317,11 +323,11 @@ SERVICE_PAGES = {
         "en": {
             "path": "en/services/integrations.html",
             "name": "System integrations",
-            "title": "System integrations: e-shop, accounting, shipping, payments | Codeart",
+            "title": "System and online shop integrations | Codeart",
             "desc": "We connect your tools so data moves by itself: e-shop and accounting, shipping (Omniva, DPD, LP Express), payments and CRM. Less manual work and fewer mistakes.",
             "h1": "System integrations",
             "lead": "We connect e-shops, accounting software, couriers, payments, CRMs and other systems through their APIs.",
-            "hero_alt": "Diagram: an API in the middle connects the online shop, accounting, clients, shipping, email and payments",
+            "hero_alt": "Diagram: an integration in the middle connects SAP, Stripe, Omniva, Slack, Vinted and Google Drive",
             "card": "E-shop and accounting, couriers, payments, CRM, enquiry forms, your own API and more.",
             "build_h": "For example, we can connect",
             "build": [
@@ -358,11 +364,11 @@ SERVICE_PAGES = {
         "lt": {
             "path": "lt/paslaugos/ai-chatbot.html",
             "name": "AI chatbot ir DI sprendimai verslui",
-            "title": "AI chatbot svetainei ir dirbtinis intelektas verslui | Codeart",
-            "desc": "Pokalbių robotas, kuris klientams atsako apie kainas, paslaugas, pristatymą ir darbo laiką pagal jūsų pateiktą informaciją. Taip pat asistentai darbuotojams ir automatinis dokumentų apdorojimas.",
+            "title": "AI chatbot svetainei ir DI sprendimai verslui | Codeart",
+            "desc": "AI chatbot svetainei, kuris pagal jūsų informaciją atsako klientams apie kainas, pristatymą ir darbo laiką. Taip pat DI asistentai ir dokumentų apdorojimas.",
             "h1": "AI chatbot ir DI sprendimai verslui",
             "lead": "AI pokalbių asistentas svetainei, pagalbininkas darbuotojams, užklausų rūšiavimas, dokumentų apdorojimas ir kiti darbai, kuriuos galima patikėti dirbtiniam intelektui.",
-            "hero_alt": "Pavyzdinis AI asistentas atsako, kiek užsakymų gauta šį mėnesį, ir rodo, ką dar gali: atsakyti klientams, analizuoti duomenis, atlikti pasikartojančias užduotis",
+            "hero_alt": "Pavyzdinis AI asistentas palygina šio mėnesio pardavimus su rugsėjo: grafikas pagal savaites ir lentelė pagal pardavimo kanalą",
             "promo": "Norite pritaikyti AI savo versle?",
             "card": "Mažiau rutinos, daugiau laiko svarbiems darbams. Padėsime rasti, kur AI jūsų versle duos daugiausia naudos.",
             "build_h": "Pavyzdžiui, galime sukurti",
@@ -396,11 +402,11 @@ SERVICE_PAGES = {
         "en": {
             "path": "en/services/ai-chatbot.html",
             "name": "AI chatbots and AI solutions for business",
-            "title": "AI chatbot for your website and AI solutions for business | Codeart",
-            "desc": "A chatbot that answers customers about prices, services, delivery and opening hours using the information you provide. Plus assistants for staff and automatic document processing.",
+            "title": "AI chatbot for your website and AI for business | Codeart",
+            "desc": "An AI chatbot for your website that answers customers about prices, delivery and opening hours from your information. Plus AI assistants and document handling.",
             "h1": "AI chatbots and AI solutions for business",
             "lead": "A website chatbot, a staff assistant, enquiry triage, document processing and other work you can hand over to AI.",
-            "hero_alt": "An example AI assistant answers how many orders came in this month and shows what else it does: answers clients, analyses data, handles repetitive tasks",
+            "hero_alt": "An example AI assistant compares this month's sales with September: a weekly chart and a table by sales channel",
             "card": "Less routine, more time for the work that matters. We'll help you find where AI brings your business the most value.",
             "build_h": "For example, we can build",
             "build": [

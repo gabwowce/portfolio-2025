@@ -40,6 +40,9 @@ Their text lives outside `tools/build-site.py`:
 
 An article file starts with a JSON header in an HTML comment (title, description, date, related service, `status`), followed by the body as plain HTML.
 
+- `date` is the publication date. When you change the article's text later, add `"updated": "YYYY-MM-DD"`: the page then shows "Atnaujinta …", and the Article data and the sitemap use that date. A rebuild alone does not change it.
+- `image_alt` describes the cover picture for search engines and screen readers.
+
 Every page has `"status": "draft"` or `"published"`:
 
 ```sh

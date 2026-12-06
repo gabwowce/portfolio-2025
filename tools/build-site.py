@@ -495,7 +495,7 @@ C = {
         "includes": "Apima",
         "steps_cta_note": "Kai išsiaiškiname poreikį, planą ir fiksuotą kainą raštu gaunate per 24 val.",
         # services page
-        "svc_title": "Paslaugos | Codeart",
+        "svc_title": "Paslaugos: verslo sistemos, programėlės ir AI | Codeart",
         "svc_desc": "Naujos sistemos nuo nulio, esamų sistemų gerinimas ir naujos funkcijos. Fiksuota kaina, sutarta prieš pradedant, ir 3 mėn. garantija.",
         "svc_eyebrow": "Paslaugos",
         "svc_h1": "Su kuo galime padėti",
@@ -591,7 +591,7 @@ C = {
         "svc_cta": "Discuss a project →",
         "includes": "Includes",
         "steps_cta_note": "Once we've pinned down the need, you get a plan and a fixed price in writing within 24 hours.",
-        "svc_title": "Services | Codeart",
+        "svc_title": "Services: business systems, apps and AI | Codeart",
         "svc_desc": "New systems from scratch, improving existing systems and new features. A fixed price agreed before we start, and a 3-month warranty.",
         "svc_eyebrow": "Services",
         "svc_h1": "How we can help",
@@ -903,7 +903,7 @@ def solution_cards(lang):
         return service_cards(lang)
     more = SVC_L[lang]["more"]
     cards = "\n".join(f"""<article class="solution-card{(' d' + str(i % 2)) if i % 2 else ''}" data-reveal>
-{solution_media(s)}<h3><a href="{url(k, lang)}">{s[lang]["name"]}</a></h3>
+{solution_media(s, lang)}<h3><a href="{url(k, lang)}">{s[lang]["name"]}</a></h3>
 <p>{s[lang]["card"]}</p>
 <div class="solution-card__foot">
 <span class="solution-card__price">{todo(s[lang]["price"])}</span>
@@ -1082,7 +1082,7 @@ def home(lang):
             "legalName": COMPANY,
             "identifier": {"@type": "PropertyValue", "propertyID": "Įmonės kodas", "value": COMPANY_CODE},
             "description": t["home_desc"],
-            "url": SITE + url("home", lang),
+            "url": SITE + "/",
             "image": SITE + "/img/og-cover.jpg",
             "email": EMAIL,
             "telephone": PHONE,
@@ -1230,6 +1230,18 @@ def contact_page(lang):
     assemble(lang, "contact", c["contact_title"], c["contact_desc"], body, current="contact")
 
 
+def person_ref(lang):
+    """The author as a full Person, so pages without person_ld (articles) are still complete."""
+    return {"@type": "Person", "@id": SITE + "/#person", "name": "Gabrielė Tamaševičiūtė",
+            "url": SITE + url("portfolio", lang)}
+
+
+def business_ref():
+    """Codeart as a reference other pages can use; the full entry is on the home page."""
+    return {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "Codeart", "url": SITE + "/",
+            "image": SITE + "/img/og-cover.jpg"}
+
+
 def person_ld(lang):
     return {
         "@context": "https://schema.org",
@@ -1253,10 +1265,11 @@ def person_ld(lang):
 
 P = {
     "lt": {
-        "title": "Gabrielė Tamaševičiūtė – CV ir portfolio | Programuotoja, DI agentai ir automatizavimas",
-        "desc": "Gabrielė Tamaševičiūtė – programuotoja ir sistemų projektuotoja: DI agentai, automatizavimas, poreikių analizė, architektūra ir techninės specifikacijos. Darbai, patirtis ir CV.",
+        "title": "Gabrielė Tamaševičiūtė – programuotoja, CV ir portfolio",
+        "desc": "Gabrielė Tamaševičiūtė – programuotoja ir sistemų projektuotoja: DI agentai, automatizavimas, poreikių analizė ir architektūra. Darbai, patirtis ir CV.",
         "eyebrow": "CV ir portfolio",
         "enlarge": "Padidinti nuotrauką",
+        "shot_alt": "ekrano nuotrauka",
         "close": "Uždaryti",
         "role": "Programuotoja ir sistemų projektuotoja · DI agentai ir automatizavimas",
         "where": "Vilnius",
@@ -1372,10 +1385,11 @@ P = {
         "sheet_foot": "Gabrielė Tamaševičiūtė · CV",
     },
     "en": {
-        "title": "Gabrielė Tamaševičiūtė – CV and portfolio | Developer, AI agents and automation",
-        "desc": "Gabrielė Tamaševičiūtė – developer and systems designer: AI agents, automation, requirements analysis, architecture and technical specifications. Work, experience and CV.",
+        "title": "Gabrielė Tamaševičiūtė – developer, CV and portfolio",
+        "desc": "Gabrielė Tamaševičiūtė – developer and systems designer: AI agents, automation, requirements analysis and architecture. Work, experience and CV.",
         "eyebrow": "CV and portfolio",
         "enlarge": "Enlarge image",
+        "shot_alt": "screenshot",
         "close": "Close",
         "role": "Developer and systems designer · AI agents and automation",
         "where": "Vilnius",
@@ -1562,8 +1576,8 @@ def portfolio(lang):
         shot, w, h, tw, th = OTHER_SHOTS[name]
         thumb = (f'<button class="r-thumb" type="button" data-lightbox="/img/site/others/{shot}.webp" '
                  f'data-caption="{esc(name + " – " + desc)}">'
-                 f'<img src="/img/site/others/{shot}-thumb.webp" width="{tw}" height="{th}" alt="" loading="lazy" decoding="async">'
-                 f'<span class="visually-hidden">{p["enlarge"]}: {name}</span></button>')
+                 f'<img src="/img/site/others/{shot}-thumb.webp" width="{tw}" height="{th}" alt="{esc(name)}: {p["shot_alt"]}" loading="lazy" decoding="async">'
+                 f'<span class="visually-hidden"> – {p["enlarge"].lower()}</span></button>')
         others.append(f"""<li>{thumb}<span class="r-name">{name}</span><span class="r-desc">{desc}</span><span class="r-stack">{stack}</span><span class="r-links">{ls}</span></li>""")
 
     exp = "\n".join(
@@ -1817,7 +1831,7 @@ PROJECTS = {
             ],
             "scale": "33 screens · 25 DB tables and 64 RLS policies · 9 exercise types · 433 tests (110 RLS and 16 E2E among them) · 2105 translation keys",
             "stack": "Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form + Zod, next-intl · Supabase (PostgreSQL, RLS, Auth, Storage), pg_cron · @react-pdf/renderer, xlsx · Vitest, Playwright",
-            "desc": "A language learning platform: a public website, a learner platform and a content management system that generates exercises from the vocabulary. Next.js and Supabase.",
+            "desc": "A language learning platform: a public website, a learner platform and a content system that builds exercises from the vocabulary. Next.js and Supabase.",
         },
     },
     "p_tik": {
@@ -1862,7 +1876,7 @@ PROJECTS = {
             ],
             "scale": "113 komponentų · 7 scenų ir 25 vizualų tipai · 44 vizualų šablonai · 109 testai · 27 API procedūros",
             "stack": "React, TypeScript, Vite, Mantine, Tailwind CSS, Zustand, TanStack Query · Remotion · Node.js, Express, tRPC, Zod · Vitest, supertest · ffmpeg · ElevenLabs",
-            "desc": "TikMaker: DI agentas, kuris iš idėjos parengia trumpo vertikalaus vaizdo įrašo projektą, ir vaizdo redaktorius su laiko juosta, įgarsinimu ir žodžių subtitrais. Zod, Remotion, ElevenLabs.",
+            "desc": "TikMaker: DI agentas, kuris iš idėjos parengia trumpo vertikalaus vaizdo įrašo projektą, ir redaktorius su įgarsinimu ir subtitrais. Zod, Remotion, ElevenLabs.",
         },
         "en": {
             "title": "TikMaker", "meta": "AI agent and video editor · personal project, final thesis · 2026",
@@ -1903,7 +1917,7 @@ PROJECTS = {
             ],
             "scale": "113 components · 7 scene and 25 visual types · 44 visual templates · 109 tests · 27 API procedures",
             "stack": "React, TypeScript, Vite, Mantine, Tailwind CSS, Zustand, TanStack Query · Remotion · Node.js, Express, tRPC, Zod · Vitest, supertest · ffmpeg · ElevenLabs",
-            "desc": "TikMaker: an AI agent that turns an idea into a short vertical video project, and a video editor with a timeline, voice-over and word-level subtitles. Zod, Remotion, ElevenLabs.",
+            "desc": "TikMaker: an AI agent that turns an idea into a short vertical video project, plus a video editor with voice-over and subtitles. Zod, Remotion, ElevenLabs.",
         },
     },
     "p_loy": {
@@ -2231,16 +2245,33 @@ ARTICLES = load_articles()
 ART_IMG = "img/site/straipsniai"
 
 
-def article_img(a, sizes, lazy=True, priority=False):
+def article_img(a, sizes, lazy=True, priority=False, alt=""):
     """The article's cover picture, or "" when img/site/straipsniai/<slug>.webp is missing.
-    The .webp, -800.webp and -og.jpg files are made from <slug>.png (1672x941)."""
+    The .webp, -800.webp and -og.jpg files are made from <slug>.png (1672x941).
+    alt: "" where the picture only decorates a link that already says what it is."""
     if not (ROOT / ART_IMG / f'{a["slug"]}.webp').exists():
         return ""
     base = f'/{ART_IMG}/{a["slug"]}'
     attrs = [f'src="{base}.webp"', f'srcset="{base}-800.webp 800w, {base}.webp 1672w"', f'sizes="{sizes}"',
-             'width="1672" height="941"', 'alt=""', 'decoding="async"',
+             'width="1672" height="941"', f'alt="{esc(alt)}"', 'decoding="async"',
              'fetchpriority="high"' if priority else "", 'loading="lazy"' if lazy else ""]
     return "<img " + " ".join(x for x in attrs if x) + ">"
+
+
+def article_dates(a):
+    """(published, modified) as shown on the page, in the Article data and in the sitemap.
+    "updated" in the article header is the date of the last real change to its text;
+    rebuilding the page with a new template does not count as an update."""
+    published = a["date"]
+    return published, max(published, a.get("updated", published))
+
+
+def article_images(a):
+    """Article data: the share picture (1200x630) and the full cover (1672x941)."""
+    out = [SITE + article_og(a)]
+    if (ROOT / ART_IMG / f'{a["slug"]}.webp').exists():
+        out.append(f'{SITE}/{ART_IMG}/{a["slug"]}.webp')
+    return out
 
 
 def article_og(a):
@@ -2248,7 +2279,12 @@ def article_og(a):
     return "/" + og if (ROOT / og).exists() else "/img/og-cover.jpg"
 
 
-def teaser_media(a):
+def teaser_media(a, described=False):
+    """described: give the picture its alt text. Leave it off inside a link card,
+    where the heading already names the article and the picture is decoration."""
+    if described:
+        pic = article_img(a, "(max-width: 759px) 88vw, 400px", alt=a.get("image_alt", ""))
+        return f'<span class="art-media">{pic}</span>\n' if pic else ""
     pic = article_img(a, "(max-width: 759px) 88vw, 400px")
     return f'<span class="art-media" aria-hidden="true">{pic}</span>\n' if pic else ""
 
@@ -2346,13 +2382,14 @@ def card_grid(items, *, icons=False, tiles=None):
     return f'<div class="{grid}">\n' + "\n".join(cards) + "\n</div>"
 
 
-def solution_media(svc):
-    """The picture on top of a "Specific solutions" card: the screenshot set on a blob."""
+def solution_media(svc, lang):
+    """The picture on top of a "Specific solutions" card: the screenshot set on a blob.
+    The blob is decoration; the screenshot keeps the alt text of the service page's hero."""
     if not svc.get("card_image"):
         return ""
     key, shape, tone = svc["card_image"]
-    return (f'<div class="info-card__media" aria-hidden="true">{blob(shape, tone)}'
-            f'{img(key, "", "(max-width: 599px) 88vw, 600px")}</div>\n')
+    return (f'<div class="info-card__media">{blob(shape, tone)}'
+            f'{img(key, svc[lang].get("hero_alt", ""), "(max-width: 599px) 88vw, 600px")}</div>\n')
 
 
 def service_page_cards(lang):
@@ -2361,15 +2398,21 @@ def service_page_cards(lang):
         return ""
     l = SVC_L[lang]
     cards = "\n".join(f"""<article class="info-card info-card--list info-card--link{(' d' + str(i % 3)) if i % 3 else ''}" data-reveal>
-{solution_media(s)}<h3>{s[lang]["name"]}</h3>
+{solution_media(s, lang)}<h3>{s[lang]["name"]}</h3>
 <p>{s[lang]["card"]}</p>
 <a class="link" href="{url(k, lang)}">{l["more"]}</a>
 </article>""" for i, (k, s) in enumerate(pages))
+    # Pages without a card still need a link from here, or search engines barely find them.
+    unlisted = [(k, s) for k, s in SERVICE_PAGES.items() if visible(s) and not s.get("listed", True)]
+    extra = ""
+    if unlisted:
+        links = ", ".join(f'<a class="link" href="{url(k, lang)}">{s[lang]["name"]}</a>' for k, s in unlisted)
+        extra = f'\n<p class="build-note" data-reveal>{l["see_also"]}: {links}</p>'
     return f"""<div class="svc-sub">
 <h3 class="svc-sub__h" data-reveal>{l["subpages_h"]}</h3>
 <div class="info-cards info-cards--4">
 {cards}
-</div>
+</div>{extra}
 </div>"""
 
 
@@ -2453,7 +2496,9 @@ def service_page(key, lang):
 </div>
 </section>""")
 
-    related = [a for a in ARTICLES if a.get("service") == key and visible(a)] if lang == "lt" else []
+    picked = svc.get("articles", [])
+    related = ([a for a in ARTICLES if (a.get("service") == key or a["slug"] in picked) and visible(a)]
+               if lang == "lt" else [])
     if related:
         sections.append(f"""<section class="section section--raised" aria-labelledby="svc-articles">
 <div class="container">
@@ -2493,7 +2538,7 @@ def service_page(key, lang):
         "serviceType": d["name"],
         "description": d["desc"],
         "url": SITE + url(key, lang),
-        "provider": {"@id": SITE + "/#business"},
+        "provider": business_ref(),
         "areaServed": {"@type": "Country", "name": l["country"]},
     }, {
         "@context": "https://schema.org",
@@ -2534,7 +2579,7 @@ def article_page(a):
         svc = SERVICE_PAGES[svc_key]
         s = svc["lt"]
         tone = svc["card_image"][2] if svc.get("card_image") else "sand"
-        pic = (f'<div class="promo__media" aria-hidden="true">{img(svc["card_image"][0], "", "300px")}</div>\n'
+        pic = (f'<div class="promo__media">{img(svc["card_image"][0], s.get("hero_alt", ""), "300px")}</div>\n'
                if svc.get("card_image") else "")
         aside = f"""<aside class="article-aside promo promo--{tone}" aria-label="{s["name"]}">
 {pic}<h2>{s["promo"]}</h2>
@@ -2551,15 +2596,18 @@ def article_page(a):
 {article_links(related)}
 </div>
 </section>"""
-    modified = lastmod(ROUTES[key][lang])
+    published, modified = article_dates(a)
+    dates = f'<time datetime="{published}">{date_lt(published)}</time>'
+    if modified != published:
+        dates += f' · Atnaujinta <time datetime="{modified}">{date_lt(modified)}</time>'
     crumbs = [("home", "Pradžia"), ("articles", "Straipsniai"), (key, a["title_short"])]
-    pic = article_img(a, "(max-width: 1279px) 92vw, 1232px", lazy=False, priority=True)
+    pic = article_img(a, "(max-width: 1279px) 92vw, 1232px", lazy=False, priority=True, alt=a.get("image_alt", ""))
     cover = f'<div class="article-cover">{pic}</div>\n' if pic else ""
     body = f"""<article>
 <header class="page-intro article-head">
 <div class="container">
 {breadcrumbs(lang, crumbs)}
-<p class="mono page-intro__eyebrow">Straipsnis · {date_lt(a["date"])}</p>
+<p class="mono page-intro__eyebrow">Straipsnis · {dates}</p>
 <h1>{a["h1"]}</h1>
 <p class="lead page-intro__lead">{a["lead"]}</p>
 {cover}</div>
@@ -2583,11 +2631,11 @@ def article_page(a):
         "url": SITE + url(key, lang),
         "mainEntityOfPage": SITE + url(key, lang),
         "inLanguage": lang,
-        "datePublished": a["date"],
-        "dateModified": max(a["date"], modified),
-        "image": SITE + article_og(a),
-        "author": {"@id": SITE + "/#person"},
-        "publisher": {"@id": SITE + "/#business"},
+        "datePublished": published,
+        "dateModified": modified,
+        "image": article_images(a),
+        "author": person_ref(lang),
+        "publisher": business_ref(),
     }, breadcrumb_ld(lang, crumbs)]
     assemble(lang, key, a["title"], a["desc"], body, jsonld=jsonld, og_type="article",
              current="articles", cta=True, draft=is_draft(a), og_image=article_og(a))
@@ -2602,7 +2650,7 @@ def articles_index():
             continue
         name = SERVICE_PAGES[svc_key]["lt"]["name"] if svc_key else "Kita"
         cards = "\n".join(f"""<li class="info-card info-card--list article-card" data-reveal>
-{teaser_media(a)}<p class="mono">{date_lt(a["date"])}{" · juodraštis" if is_draft(a) else ""}</p>
+{teaser_media(a, described=True)}<p class="mono"><time datetime="{a["date"]}">{date_lt(a["date"])}</time>{" · juodraštis" if is_draft(a) else ""}</p>
 <h3><a href="{url("a_" + a["slug"], "lt")}">{a["title_short"]}</a></h3>
 <p>{a["desc"]}</p>
 </li>""" for a in items)
@@ -2620,8 +2668,8 @@ def articles_index():
 </div>
 </section>"""
     jsonld = [breadcrumb_ld("lt", [("home", "Pradžia"), ("articles", "Straipsniai")])]
-    assemble("lt", "articles", "Straipsniai apie verslo sistemas, programėles ir AI | Codeart",
-             "Kiek kainuoja verslo sistema ar programėlė, ką rinktis ir kaip AI gali padėti verslui: praktiški Codeart straipsniai.",
+    assemble("lt", "articles", "Straipsniai: verslo sistemos, programėlės ir AI | Codeart",
+             "Kiek kainuoja verslo sistema ar programėlė, ką rinktis ir kaip AI gali padėti verslui: praktiški Codeart straipsniai be techninio žargono.",
              body, jsonld=jsonld, current="articles", cta=True,
              draft=not any(a["status"] == "published" for a in ARTICLES))
 
@@ -2744,8 +2792,11 @@ def sitemap():
     rows = []
     pages = [(key, lang) for key in ("home", "portfolio", "services", "about", "contact", "p_lang", "p_tik", "p_loy")
              for lang in ("lt", "en")] + published_extra_routes()
+    articles = {"a_" + a["slug"]: a for a in ARTICLES}
     for key, lang in pages:
-        rows.append(f"  <url><loc>{SITE + url(key, lang)}</loc><lastmod>{lastmod(ROUTES[key][lang])}</lastmod></url>")
+        # An article's lastmod is the same date the page and its Article data show.
+        date = article_dates(articles[key])[1] if key in articles else lastmod(ROUTES[key][lang])
+        rows.append(f"  <url><loc>{SITE + url(key, lang)}</loc><lastmod>{date}</lastmod></url>")
     body = "\n".join(rows)
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kurjerių integracija ir siuntų automatizavimas: Omniva, DPD, LP EXPRESS | Codeart</title>
-<meta name="description" content="Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntų formavimą? API, lipdukų generavimas, praktinis pavyzdys ir laiko sutaupymas.">
+<title>Kurjerių integracija: Omniva, DPD, LP EXPRESS | Codeart</title>
+<meta name="description" content="Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntas? API, lipdukų generavimas ir praktinis pavyzdys.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://codeart.lt/lt/straipsniai/siuntu-automatizavimas.html">
 <meta name="theme-color" content="#F6F0E6">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Codeart">
 <meta property="og:locale" content="lt_LT">
-<meta property="og:title" content="Kurjerių integracija ir siuntų automatizavimas: Omniva, DPD, LP EXPRESS | Codeart">
-<meta property="og:description" content="Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntų formavimą? API, lipdukų generavimas, praktinis pavyzdys ir laiko sutaupymas.">
+<meta property="og:title" content="Kurjerių integracija: Omniva, DPD, LP EXPRESS | Codeart">
+<meta property="og:description" content="Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntas? API, lipdukų generavimas ir praktinis pavyzdys.">
 <meta property="og:url" content="https://codeart.lt/lt/straipsniai/siuntu-automatizavimas.html">
 <meta property="og:image" content="https://codeart.lt/img/site/straipsniai/siuntu-automatizavimas-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,18 +32,28 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Automatinis siuntų formavimas: Omniva, DPD ir LP EXPRESS integracijos",
-  "description": "Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntų formavimą? API, lipdukų generavimas, praktinis pavyzdys ir laiko sutaupymas.",
+  "description": "Kurjerių integracija su el. parduotuve: kaip automatizuoti Omniva, DPD ir LP EXPRESS siuntas? API, lipdukų generavimas ir praktinis pavyzdys.",
   "url": "https://codeart.lt/lt/straipsniai/siuntu-automatizavimas.html",
   "mainEntityOfPage": "https://codeart.lt/lt/straipsniai/siuntu-automatizavimas.html",
   "inLanguage": "lt",
   "datePublished": "2026-10-16",
-  "dateModified": "2026-11-10",
-  "image": "https://codeart.lt/img/site/straipsniai/siuntu-automatizavimas-og.jpg",
+  "dateModified": "2026-10-16",
+  "image": [
+    "https://codeart.lt/img/site/straipsniai/siuntu-automatizavimas-og.jpg",
+    "https://codeart.lt/img/site/straipsniai/siuntu-automatizavimas.webp"
+  ],
   "author": {
-    "@id": "https://codeart.lt/#person"
+    "@type": "Person",
+    "@id": "https://codeart.lt/#person",
+    "name": "Gabrielė Tamaševičiūtė",
+    "url": "https://codeart.lt/lt/portfolio.html"
   },
   "publisher": {
-    "@id": "https://codeart.lt/#business"
+    "@type": "ProfessionalService",
+    "@id": "https://codeart.lt/#business",
+    "name": "Codeart",
+    "url": "https://codeart.lt/",
+    "image": "https://codeart.lt/img/og-cover.jpg"
   }
 }
 </script>
@@ -115,10 +125,10 @@
 <header class="page-intro article-head">
 <div class="container">
 <nav class="crumbs" aria-label="Naršymo kelias"><ol><li><a href="/">Pradžia</a></li><li><a href="/lt/straipsniai/">Straipsniai</a></li><li aria-current="page">Automatinis siuntų formavimas</li></ol></nav>
-<p class="mono page-intro__eyebrow">Straipsnis · 2026 m. spalio 16 d.</p>
+<p class="mono page-intro__eyebrow">Straipsnis · <time datetime="2026-10-16">2026 m. spalio 16 d.</time></p>
 <h1>Automatinis siuntų formavimas: Omniva, DPD ir LP EXPRESS integracijos</h1>
 <p class="lead page-intro__lead">Jeigu jūsų el. parduotuvė kasdien išsiunčia dešimtis siuntų, rankinis jų formavimas gali užimti nemažai darbuotojų laiko. Gavėjo duomenų kopijavimas, paštomato pasirinkimas, siuntos registravimas ir lipdukų spausdinimas – pasikartojantys veiksmai, kuriuos galima automatizuoti.</p>
-<div class="article-cover"><img src="/img/site/straipsniai/siuntu-automatizavimas.webp" srcset="/img/site/straipsniai/siuntu-automatizavimas-800.webp 800w, /img/site/straipsniai/siuntu-automatizavimas.webp 1672w" sizes="(max-width: 1279px) 92vw, 1232px" width="1672" height="941" alt="" decoding="async" fetchpriority="high"></div>
+<div class="article-cover"><img src="/img/site/straipsniai/siuntu-automatizavimas.webp" srcset="/img/site/straipsniai/siuntu-automatizavimas-800.webp 800w, /img/site/straipsniai/siuntu-automatizavimas.webp 1672w" sizes="(max-width: 1279px) 92vw, 1232px" width="1672" height="941" alt="Siuntų dėžės ir lipdukų spausdintuvas, spausdinantis siuntos etiketę su brūkšniniu kodu" decoding="async" fetchpriority="high"></div>
 </div>
 </header>
 <div class="section article-body">
@@ -228,7 +238,7 @@
 <p class="article-cta">Norite aptarti savo idėją? <a href="/lt/contact.html">Susisiekite</a>, atsakome per 24 val.</p>
 </div>
 <aside class="article-aside promo promo--rose" aria-label="Sistemų integracijos">
-<div class="promo__media" aria-hidden="true"><img src="/img/site/solution-integrations.webp?v=88b4887a" srcset="/img/site/solution-integrations-560.webp?v=feb1060e 560w, /img/site/solution-integrations.webp?v=88b4887a 1585w" sizes="300px" width="1585" height="971" alt="" decoding="async" loading="lazy"></div>
+<div class="promo__media"><img src="/img/site/solution-integrations.webp?v=88b4887a" srcset="/img/site/solution-integrations-560.webp?v=feb1060e 560w, /img/site/solution-integrations.webp?v=88b4887a 1585w" sizes="300px" width="1585" height="971" alt="Schema: integracija centre sujungia SAP, Stripe, Omniva, Slack, Vinted ir Google Drive" decoding="async" loading="lazy"></div>
 <h2>Norite sujungti savo programas?</h2>
 <p>El. parduotuvė ir apskaita, kurjeriai, mokėjimai, CRM, užklausų formos, savas API ir daugiau.</p>
 <a class="btn promo__btn" href="/lt/contact.html">Aptarti projektą</a>
