@@ -52,6 +52,13 @@ ROUTES = {
 }
 
 
+# Projects kept off the site for now: no page, no card, no CV entry, not in the
+# sitemap. Their content stays below; remove the key here to publish again.
+# p_lang: the client asked not to show the language platform yet.
+HIDDEN_PROJECTS = {"p_lang"}
+PROJECT_KEYS = [k for k in ("p_lang", "p_tik", "p_loy") if k not in HIDDEN_PROJECTS]
+
+
 def url(key, lang):
     return "/" + ROUTES[key][lang].replace("index.html", "")
 
@@ -989,7 +996,8 @@ def home(lang):
 </div>"""
 
     cards = []
-    for i, (key, shape, tone, image, dark, title, desc, tags, alt) in enumerate(t["works"]):
+    shown = [w for w in t["works"] if w[0] not in HIDDEN_PROJECTS]
+    for i, (key, shape, tone, image, dark, title, desc, tags, alt) in enumerate(shown):
         cards.append(f"""<article class="work-card{(' d' + str(i)) if i else ''}" data-reveal>
 {framed(image, alt, "(max-width: 599px) 92vw, (max-width: 1099px) 46vw, 360px", dark=dark, bar=False)}
 <h3 class="work-card__title"><a href="{url(key, lang)}">{title}</a></h3>
@@ -1525,7 +1533,7 @@ def portfolio(lang):
     about = "\n".join(f"<p>{x}</p>" for x in about_text(lang))
 
     cards = []
-    for c in p["cards"]:
+    for c in (c for c in p["cards"] if c["key"] not in HIDDEN_PROJECTS):
         tag_li = "".join(f"<li>{x}</li>" for x in c["tags"])
         agent = ""
         if c.get("agent"):
@@ -1678,7 +1686,7 @@ def cv_sheet(lang):
         for d, r, w, past in p["exp"])
 
     works = []
-    for w in p["cards"]:
+    for w in (w for w in p["cards"] if w["key"] not in HIDDEN_PROJECTS):
         sentence = w["what"][0].upper() + w["what"][1:] + "."
         agent = f'<p>{w["cv_agent"]}</p>' if w.get("cv_agent") else ""
         works.append(f"""<article>
@@ -2095,6 +2103,8 @@ def project(key, lang):
     d = PROJECTS[key][lang]
     tone = PROJECTS[key]["tone"]
     nxt = PROJECTS[key]["next"]
+    while nxt in HIDDEN_PROJECTS:
+        nxt = PROJECTS[nxt]["next"]
     l = PL[lang]
     t = T[lang]
 
@@ -2435,7 +2445,7 @@ def service_page(key, lang):
 </div>
 </section>"""]
 
-    if d.get("project"):
+    if d.get("project") and d["project"][0] not in HIDDEN_PROJECTS:
         pkey, text = d["project"]
         sections.append(f"""<section class="section section--raised" aria-labelledby="svc-example">
 <div class="container">
@@ -2742,7 +2752,7 @@ def review_redirect():
 def sitemap():
     # The old game pages are not linked from the site and carry noindex, so they stay out.
     rows = []
-    pages = [(key, lang) for key in ("home", "portfolio", "services", "about", "contact", "p_lang", "p_tik", "p_loy")
+    pages = [(key, lang) for key in ("home", "portfolio", "services", "about", "contact", *PROJECT_KEYS)
              for lang in ("lt", "en")] + published_extra_routes()
     for key, lang in pages:
         rows.append(f"  <url><loc>{SITE + url(key, lang)}</loc><lastmod>{lastmod(ROUTES[key][lang])}</lastmod></url>")
@@ -2762,8 +2772,10 @@ def main():
         services_page(lang)
         about_page(lang)
         contact_page(lang)
-        for key in ("p_lang", "p_tik", "p_loy"):
+        for key in PROJECT_KEYS:
             project(key, lang)
+        for key in HIDDEN_PROJECTS:
+            (ROOT / ROUTES[key][lang]).unlink(missing_ok=True)
 
     build_extras()
     review_redirect()
