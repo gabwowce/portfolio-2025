@@ -255,7 +255,7 @@ T = {
         "ids": {"work": "darbai", "services": "paslaugos", "about": "apie", "faq": "duk", "contact": "kontaktai"},
         "nav": {"work": "Darbai", "services": "Paslaugos", "about": "Apie", "faq": "DUK"},
         "home_title": "Verslo sistemų ir web aplikacijų kūrimas | Codeart, Vilnius",
-        "home_desc": "Vidiniai įrankiai, valdymo skydeliai ir web aplikacijos nuo idėjos iki paleidimo. Fiksuota kaina, sutarta prieš pradedant. Codeart, Vilnius.",
+        "home_desc": "Verslo valdymo sistemos, CRM, klientų portalai ir web aplikacijos pagal užsakymą. Fiksuota kaina, sutarta prieš pradedant. Codeart, Vilnius.",
         "h1": "Verslo sistemų ir web aplikacijų kūrimas",
         "lead": "Vidiniai įrankiai, valdymo skydeliai ir web aplikacijos nuo idėjos iki paleidimo. Fiksuota kaina, sutarta prieš pradedant.",
         "see_work": "Peržiūrėti paslaugas",
@@ -921,7 +921,8 @@ def solution_cards(lang):
     return f"""<p class="lead solution-intro" data-reveal>{C[lang]["services_intro"]}</p>
 <div class="solution-cards">
 {cards}
-</div>"""
+</div>
+{unlisted_services(lang)}"""
 
 
 def timeline(steps, *, cols=4):
@@ -2406,6 +2407,13 @@ def solution_media(svc):
             f'{img(key, "", "(max-width: 599px) 88vw, 600px")}</div>\n')
 
 
+def unlisted_services(lang):
+    """Services without a card of their own still get a link next to the cards."""
+    links = ", ".join(f'<a class="link" href="{url(k, lang)}">{s[lang]["name"]}</a>'
+                      for k, s in SERVICE_PAGES.items() if visible(s) and not s.get("listed", True))
+    return f'<p class="build-note" data-reveal>{SVC_L[lang]["see_also"]}: {links}</p>' if links else ""
+
+
 def service_page_cards(lang):
     pages = [(k, s) for k, s in SERVICE_PAGES.items() if visible(s) and s.get("listed", True)]
     if not pages:
@@ -2421,6 +2429,7 @@ def service_page_cards(lang):
 <div class="info-cards info-cards--4">
 {cards}
 </div>
+{unlisted_services(lang)}
 </div>"""
 
 
@@ -2520,6 +2529,12 @@ def service_page(key, lang):
 {article_links(related)}
 </div>
 </section>""")
+
+    # Backgrounds alternate whatever sections the page has.
+    raised = bool(d.get("fit") or d.get("types"))
+    for i, section in enumerate(sections):
+        cls = "section section--raised" if raised == (i % 2 == 0) else "section"
+        sections[i] = re.sub(r'<section class="[^"]*"', f'<section class="{cls}"', section, count=1)
 
     crumbs = [("home", l["crumb_home"]), ("services", l["crumb_svc"]), (key, d["name"])]
     intro = f"""{breadcrumbs(lang, crumbs)}
