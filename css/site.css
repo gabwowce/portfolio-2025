@@ -4881,3 +4881,65 @@ textarea {
 .cvs-skills {
   line-height: 1.42;
 }
+
+/* Article author line under the lead. */
+.byline {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.byline img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.byline__role {
+  color: var(--text-meta);
+}
+
+/* 404 page. */
+.nf-links {
+  margin: 28px 0 40px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+/* Google reviews under the home page's work list. */
+.reviews {
+  margin-top: 64px;
+}
+
+.reviews__list {
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+
+.review {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.review__stars {
+  letter-spacing: 2px;
+}
+
+.review blockquote {
+  margin: 12px 0 16px;
+  color: var(--text-body);
+}
+
+.review__by {
+  color: var(--text-meta);
+}

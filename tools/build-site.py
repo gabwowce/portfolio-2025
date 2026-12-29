@@ -474,6 +474,7 @@ PHONE = "+370 672 70403"
 COMPANY = "Code art, MB"
 COMPANY_CODE = "307111383"
 # Google Business Profile "write a review" link; codeart.lt/atsiliepimas forwards here.
+AUTHOR = "Gabrielė Tamaševičiūtė"
 REVIEW_URL = "https://g.page/r/Cbi_eOT7pCx8EBM/review"
 PHONE_HREF = "tel:+37067270403"
 
@@ -502,7 +503,7 @@ C = {
         "includes": "Apima",
         "steps_cta_note": "Kai išsiaiškiname poreikį, planą ir fiksuotą kainą raštu gaunate per 24 val.",
         # services page
-        "svc_title": "Paslaugos | Codeart",
+        "svc_title": "Programavimo paslaugos verslui: sistemos ir aplikacijos | Codeart",
         "svc_desc": "Naujos sistemos nuo nulio, esamų sistemų gerinimas ir naujos funkcijos. Fiksuota kaina, sutarta prieš pradedant, ir 3 mėn. garantija.",
         "svc_eyebrow": "Paslaugos",
         "svc_h1": "Su kuo galime padėti",
@@ -598,7 +599,7 @@ C = {
         "svc_cta": "Discuss a project →",
         "includes": "Includes",
         "steps_cta_note": "Once we've pinned down the need, you get a plan and a fixed price in writing within 24 hours.",
-        "svc_title": "Services | Codeart",
+        "svc_title": "Software development services for business | Codeart",
         "svc_desc": "New systems from scratch, improving existing systems and new features. A fixed price agreed before we start, and a 3-month warranty.",
         "svc_eyebrow": "Services",
         "svc_h1": "How we can help",
@@ -963,6 +964,36 @@ def assemble(lang, key, title, desc, body, *, jsonld=None, og_type="website", bo
     write(ROUTES[key][lang], page)
 
 
+# Real Google reviews, copied word for word: (name, stars, text, language).
+# The section stays hidden while the list is empty.
+REVIEWS = []
+REVIEWS_L = {
+    "lt": {"h": "Klientų atsiliepimai", "stars": "Įvertinimas: {} iš 5", "source": "Google atsiliepimas",
+           "all": "Visi atsiliepimai Google →"},
+    "en": {"h": "Client reviews", "stars": "Rating: {} out of 5", "source": "Google review",
+           "all": "All reviews on Google →"},
+}
+
+
+def reviews_block(lang):
+    if not REVIEWS:
+        return ""
+    l = REVIEWS_L[lang]
+    cards = "\n".join(f"""<li class="review" data-reveal>
+<p class="review__stars" role="img" aria-label="{l["stars"].format(stars)}">{"★" * stars}{"☆" * (5 - stars)}</p>
+<blockquote{f' lang="{text_lang}"' if text_lang != lang else ""}><p>{esc(text)}</p></blockquote>
+<p class="review__by"><strong>{esc(name)}</strong> · {l["source"]}</p>
+</li>""" for name, stars, text, text_lang in REVIEWS)
+    return f"""<div class="reviews">
+<h3 class="reviews__h" data-reveal>{l["h"]}</h3>
+<ul class="reviews__list">
+{cards}
+</ul>
+<a class="link" href="{REVIEW_URL.removesuffix("/review")}" target="_blank" rel="noopener">{l["all"]}</a>
+</div>
+"""
+
+
 # --------------------------------------------------------------------------
 # Home page
 # --------------------------------------------------------------------------
@@ -1011,7 +1042,7 @@ def home(lang):
 {chr(10).join(cards)}
 </div>
 <div class="work-all"><a class="link" href="{url("portfolio", lang)}">{t["all_projects"]}</a></div>
-</div>
+{reviews_block(lang)}</div>
 </section>"""
 
     services = f"""<section class="section section--raised" id="{ids["services"]}" aria-labelledby="services-title">
@@ -1262,7 +1293,7 @@ def person_ld(lang):
 P = {
     "lt": {
         "title": "Gabrielė Tamaševičiūtė – CV ir portfolio | Programuotoja, DI agentai ir automatizavimas",
-        "desc": "Gabrielė Tamaševičiūtė – programuotoja ir sistemų projektuotoja: DI agentai, automatizavimas, poreikių analizė, architektūra ir techninės specifikacijos. Darbai, patirtis ir CV.",
+        "desc": "Gabrielė Tamaševičiūtė – programuotoja ir sistemų projektuotoja: DI agentai, automatizavimas, poreikių analizė ir architektūra. Darbai, patirtis ir CV.",
         "eyebrow": "CV ir portfolio",
         "enlarge": "Padidinti nuotrauką",
         "close": "Uždaryti",
@@ -1381,7 +1412,7 @@ P = {
     },
     "en": {
         "title": "Gabrielė Tamaševičiūtė – CV and portfolio | Developer, AI agents and automation",
-        "desc": "Gabrielė Tamaševičiūtė – developer and systems designer: AI agents, automation, requirements analysis, architecture and technical specifications. Work, experience and CV.",
+        "desc": "Gabrielė Tamaševičiūtė – developer and systems designer: AI agents, automation, requirements analysis and architecture. Work, experience and CV.",
         "eyebrow": "CV and portfolio",
         "enlarge": "Enlarge image",
         "close": "Close",
@@ -1870,7 +1901,7 @@ PROJECTS = {
             ],
             "scale": "113 komponentų · 7 scenų ir 25 vizualų tipai · 44 vizualų šablonai · 109 testai · 27 API procedūros",
             "stack": "React, TypeScript, Vite, Mantine, Tailwind CSS, Zustand, TanStack Query · Remotion · Node.js, Express, tRPC, Zod · Vitest, supertest · ffmpeg · ElevenLabs",
-            "desc": "TikMaker: DI agentas, kuris iš idėjos parengia trumpo vertikalaus vaizdo įrašo projektą, ir vaizdo redaktorius su laiko juosta, įgarsinimu ir žodžių subtitrais. Zod, Remotion, ElevenLabs.",
+            "desc": "TikMaker: DI agentas, kuris iš idėjos parengia trumpo vaizdo įrašo projektą, ir vaizdo redaktorius su laiko juosta, įgarsinimu ir subtitrais.",
         },
         "en": {
             "title": "TikMaker", "meta": "AI agent and video editor · personal project, final thesis · 2026",
@@ -1911,7 +1942,7 @@ PROJECTS = {
             ],
             "scale": "113 components · 7 scene and 25 visual types · 44 visual templates · 109 tests · 27 API procedures",
             "stack": "React, TypeScript, Vite, Mantine, Tailwind CSS, Zustand, TanStack Query · Remotion · Node.js, Express, tRPC, Zod · Vitest, supertest · ffmpeg · ElevenLabs",
-            "desc": "TikMaker: an AI agent that turns an idea into a short vertical video project, and a video editor with a timeline, voice-over and word-level subtitles. Zod, Remotion, ElevenLabs.",
+            "desc": "TikMaker: an AI agent that turns an idea into a short vertical video project, and a video editor with a timeline, voice-over and subtitles.",
         },
     },
     "p_loy": {
@@ -2535,6 +2566,15 @@ def live_links(body):
     return re.sub(r'<a href="(/lt/(?:straipsniai|paslaugos)/[^"#]+)[^"]*">(.*?)</a>', keep, body, flags=re.S)
 
 
+def byline(lang):
+    """Who wrote the article, so readers and search engines see a real person."""
+    return f"""<p class="byline">
+<img src="{asset("/img/site/about-photo-112.webp")}" width="112" height="112" alt="" decoding="async">
+<span>Autorė: <a class="link" href="{url("about", lang)}" rel="author">{AUTHOR}</a><br>
+<span class="byline__role">Programuotoja, Codeart įkūrėja</span></span>
+</p>"""
+
+
 def article_page(a):
     key, lang = "a_" + a["slug"], "lt"
     svc_key = a.get("service")
@@ -2561,7 +2601,7 @@ def article_page(a):
 {article_links(related)}
 </div>
 </section>"""
-    modified = lastmod(ROUTES[key][lang])
+    modified = lastmod(article_source(a["slug"]))
     crumbs = [("home", "Pradžia"), ("articles", "Straipsniai"), (key, a["title_short"])]
     pic = article_img(a, "(max-width: 1279px) 92vw, 1232px", lazy=False, priority=True)
     cover = f'<div class="article-cover">{pic}</div>\n' if pic else ""
@@ -2572,6 +2612,7 @@ def article_page(a):
 <p class="mono page-intro__eyebrow">Straipsnis · {date_lt(a["date"])}</p>
 <h1>{a["h1"]}</h1>
 <p class="lead page-intro__lead">{a["lead"]}</p>
+{byline(lang)}
 {cover}</div>
 </header>
 <div class="section article-body">
@@ -2596,8 +2637,8 @@ def article_page(a):
         "datePublished": a["date"],
         "dateModified": max(a["date"], modified),
         "image": SITE + article_og(a),
-        "author": {"@id": SITE + "/#person"},
-        "publisher": {"@id": SITE + "/#business"},
+        "author": {"@type": "Person", "@id": SITE + "/#person", "name": AUTHOR, "url": SITE + url("about", lang)},
+        "publisher": {"@type": "Organization", "@id": SITE + "/#business", "name": "Codeart", "url": SITE + "/"},
     }, breadcrumb_ld(lang, crumbs)]
     assemble(lang, key, a["title"], a["desc"], body, jsonld=jsonld, og_type="article",
              current="articles", cta=True, draft=is_draft(a), og_image=article_og(a))
@@ -2718,6 +2759,12 @@ def redirect(path, target, lang):
 """)
 
 
+def article_source(slug):
+    """An article's own text file: its date is the article's real change date,
+    unlike the built page, which also changes with every template edit."""
+    return f"_content/straipsniai/{slug}.html"
+
+
 def lastmod(path):
     """Date of the last commit that changed the page, or today if it has uncommitted changes."""
     def git(*args):
@@ -2749,13 +2796,35 @@ def review_redirect():
 """)
 
 
+def not_found():
+    """404.html: GitHub Pages serves it for any missing address, in either language."""
+    body = f"""<section class="page-intro">
+<div class="container">
+<p class="mono page-intro__eyebrow">404</p>
+<h1>Puslapis nerastas</h1>
+<p class="lead page-intro__lead">Tokio puslapio nėra arba jis perkeltas. Galbūt ieškote vieno iš šių:</p>
+<ul class="nf-links">
+<li><a class="link" href="{url("home", "lt")}">Pradžia</a></li>
+<li><a class="link" href="{url("services", "lt")}">Paslaugos</a></li>
+<li><a class="link" href="{url("articles", "lt")}">Straipsniai</a></li>
+<li><a class="link" href="{url("contact", "lt")}">Kontaktai</a></li>
+</ul>
+<p lang="en">Page not found. <a class="link" href="{url("home", "en")}">Go to the English home page →</a></p>
+</div>
+</section>"""
+    page = head("lt", "home", "Puslapis nerastas | Codeart", "Tokio puslapio nėra arba jis perkeltas.", noindex=True)
+    page = page.replace(f'<link rel="canonical" href="{SITE}{url("home", "lt")}">\n', "")
+    write("404.html", page + f"<body>\n{site_header('lt', 'home')}\n<main id=\"main\">\n{body}\n</main>\n"
+          + site_footer("lt", "home") + "\n</body>\n</html>\n")
+
+
 def sitemap():
     # The old game pages are not linked from the site and carry noindex, so they stay out.
     rows = []
     pages = [(key, lang) for key in ("home", "portfolio", "services", "about", "contact", *PROJECT_KEYS)
              for lang in ("lt", "en")] + published_extra_routes()
     for key, lang in pages:
-        rows.append(f"  <url><loc>{SITE + url(key, lang)}</loc><lastmod>{lastmod(ROUTES[key][lang])}</lastmod></url>")
+        rows.append(f"  <url><loc>{SITE + url(key, lang)}</loc><lastmod>{lastmod(article_source(key[2:]) if key.startswith("a_") else ROUTES[key][lang])}</lastmod></url>")
     body = "\n".join(rows)
     write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -2779,6 +2848,7 @@ def main():
 
     build_extras()
     review_redirect()
+    not_found()
 
     redirect("portfolio/index.html", "/lt/portfolio.html", "lt")
     # Google picked codeart.lt/ over /lt/ as the LT home page, so / is the home page now.
