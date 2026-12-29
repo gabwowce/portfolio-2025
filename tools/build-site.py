@@ -966,7 +966,17 @@ def assemble(lang, key, title, desc, body, *, jsonld=None, og_type="website", bo
 
 # Real Google reviews, copied word for word: (name, stars, text, language).
 # The section stays hidden while the list is empty.
-REVIEWS = []
+REVIEWS = [
+    ("Andrius Mazeika", 5,
+     "Didelis ačiū Gabrielei už mūsų svetainės ir mokymosi platformos sukūrimą. Tikra savo srities profesionalė! "
+     "Puikiai įsigilina į projektą, pati pasiūlo sprendimų, apie kuriuos net nebuvau pagalvojęs. Mano reikalavimų "
+     "ir idėjų tikrai netrūko, tad už kantrybę atskiras ačiū. Rezultatas pranoko lūkesčius. Nuoširdžiai rekomenduoju!",
+     "lt"),
+    ("Elena Davlevič", 5,
+     "Labai operatyvus ir profesionalus darbas. Gabrielė greitai suprato, ko reikia, ir rezultatas pranoko lūkesčius, "
+     "labai rekomenduoju.",
+     "lt"),
+]
 REVIEWS_L = {
     "lt": {"h": "Klientų atsiliepimai", "stars": "Įvertinimas: {} iš 5", "source": "Google atsiliepimas",
            "all": "Visi atsiliepimai Google →"},
