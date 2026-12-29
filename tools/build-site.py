@@ -2453,6 +2453,14 @@ def service_page(key, lang):
 {card_grid(d["fit"], icons=True)}
 </div>
 </section>""")
+    if d.get("types"):
+        sections.append(f"""<section class="section section--raised" aria-labelledby="svc-types">
+<div class="container">
+{sec_head(next(num), d["types_h"], "svc-types")}
+{card_grid(d["types"])}
+<p class="build-note" data-reveal>{d["types_note"]}</p>
+</div>
+</section>""")
     sections += [f"""<section class="section" aria-labelledby="svc-build">
 <div class="container">
 {sec_head(next(num), d["build_h"], "svc-build")}
@@ -2600,7 +2608,7 @@ def article_page(a):
 {pic}<h2>{s["promo"]}</h2>
 <p>{s["card"]}</p>
 <a class="btn promo__btn" href="{url("contact", lang)}">Aptarti projektą</a>
-<a class="link promo__more" href="{url(svc_key, lang)}">Plačiau apie paslaugą →</a>
+<a class="link promo__more" href="{url(svc_key, lang)}">{s["name"]} →</a>
 </aside>"""
     related = [b for b in ARTICLES if b is not a and visible(b) and b.get("service") == svc_key][:3]
     more = ""
