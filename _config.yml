@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): files that stay in the repo but are not published.
+exclude:
+  - README.md
+  - tools
+  - docs/tekstu-auditas-mes.md
